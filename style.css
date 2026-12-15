@@ -288,35 +288,52 @@ h1 {
     font-size: 12px;
 }
 
-/* Integrations */
+/* Research */
 .integrations {
-    padding: 40px 5.6%;
-    display: grid;
-    grid-template-columns: 0.8fr 1.6fr;
-    align-items: center;
-    gap: 40px;
+    padding: 55px 5.6%;
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
 }
 
+.integrations-copy {
+    width: 100%;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    gap: 45px 55px;
+}
+.research-card {
+    min-width: 0;
+}
+
 .integrations h2 {
-    margin: 0 0 10px;
-    font-size: 17px;
+    margin: 0 0 16px;
+    font-size: 21px;
     font-weight: 500;
 }
 
 .integrations p {
-    max-width: 300px;
-    margin: 0;
+    max-width: 600px;
+    margin: 0 0 18px;
     color: var(--muted);
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.8;
 }
 
+/* Symbols */
 .integration-list {
+    width: 100%;
     display: flex;
     justify-content: space-between;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 25px;
 }
 
 .integration-list span {
@@ -370,7 +387,6 @@ h1 {
     font-size: 12px;
 }
 
-
 /* Screen sizing */
 @media (max-width: 1100px) {
     .hero {
@@ -385,8 +401,8 @@ h1 {
         grid-template-columns: 65px 1fr;
     }
 
-    .integrations {
-        gap: 25px;
+    .content-grid {
+        gap: 35px;
     }
 }
 
@@ -413,12 +429,16 @@ h1 {
         font-size: clamp(42px, 9vw, 60px);
     }
 
-    .integrations {
+    .content-grid {
         grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .integrations {
+        padding: 45px 5%;
     }
 
     .integration-list {
-        flex-wrap: wrap;
         justify-content: flex-start;
         gap: 30px;
     }
@@ -430,5 +450,6 @@ h1 {
 
     .footer {
         gap: 15px;
+        flex-wrap: wrap;
     }
 }
