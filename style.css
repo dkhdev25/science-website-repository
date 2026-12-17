@@ -1,5 +1,8 @@
 
-/* Base */
+/* ========================================
+   Base
+======================================== */
+
 :root {
     --background: #111112;
     --surface: #1b1b1d;
@@ -29,7 +32,11 @@ a {
     text-decoration: none;
 }
 
-/* Navigation */
+
+/* ========================================
+   Navigation
+======================================== */
+
 .navbar {
     min-height: 74px;
     padding: 0 5.6%;
@@ -63,7 +70,11 @@ a {
     color: white;
 }
 
-/* Buttons */
+
+/* ========================================
+   Buttons
+======================================== */
+
 .button {
     min-height: 44px;
     padding: 0 20px;
@@ -95,20 +106,25 @@ a {
     background: var(--surface);
 }
 
-/* Hero */
+
+/* ========================================
+   Hero
+======================================== */
+
 .hero {
     max-width: 1440px;
     min-height: 670px;
     margin: 0 auto;
     padding: 80px 5.6% 90px;
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
     gap: 8%;
 }
 
 .hero-copy {
     max-width: 520px;
+    min-width: 0;
 }
 
 .eyebrow {
@@ -137,11 +153,13 @@ h1 {
 }
 
 .hero-description {
-    max-width: 470px;
+    max-width: 380px;
+    width: 100%;
     margin: 28px 0 26px;
     color: var(--muted);
-    font-size: 18px;
-    line-height: 1.65;
+    font-size: 17px;
+    text-align: left;
+    line-height: 1.7;
 }
 
 .hero-actions {
@@ -160,60 +178,58 @@ h1 {
     line-height: 1.7;
 }
 
-/* Preview */
+
+/* ========================================
+   Hero Preview
+======================================== */
+
 .hero-visual {
     min-width: 0;
 }
 
-.mock-window {
-    min-height: 390px;
-    padding: 12px;
-    display: grid;
-    grid-template-columns: 100px 1fr;
+.video-figure {
+    width: 100%;
+    margin: 0;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.25 / 1;
     overflow: hidden;
-    border: 1px solid #454548;
     border-radius: 18px;
-    background: #77777a;
-    box-shadow: 0 24px 70px #0008;
+    background: #000;
 }
 
-.mock-sidebar {
-    padding: 18px 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
+.video-container iframe {
+    position: absolute;
+    width: 145%;
+    height: 145%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: none;
 }
 
-.mock-dot {
-    width: 17px;
-    height: 17px;
-    border: 2px solid #eee;
-    border-radius: 50%;
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: transparent;
 }
 
-.mock-line {
-    width: 70px;
-    height: 7px;
-    border-radius: 8px;
-    background: #bcbcc0;
+.video-blackout {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
 }
 
-.mock-line.short {
-    width: 45px;
-}
-
-.mock-content {
-    padding: 10px;
-    border-radius: 12px;
-    background: #e8e8e9;
-    color: #252529;
-}
-
-.mock-topbar {
-    margin: 0 0 20px;
-    color: #55555a;
-    font-size: 11px;
+.video-blackout.active {
+    opacity: 1;
 }
 
 .task-card {
@@ -288,7 +304,32 @@ h1 {
     font-size: 12px;
 }
 
-/* Research */
+/* Video caption */
+
+.video-figure figcaption {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.video-figure figcaption a {
+    display: block;
+    margin-top: 4px;
+    color: #d0cfd2;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.video-figure figcaption a:hover {
+    color: white;
+}
+
+
+/* ========================================
+   Research Layout
+======================================== */
+
 .integrations {
     padding: 55px 5.6%;
     display: flex;
@@ -298,17 +339,20 @@ h1 {
     border-bottom: 1px solid var(--border);
 }
 
-.integrations-copy {
-    width: 100%;
-}
-
 .content-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, auto);
-    grid-auto-flow: column;
-    gap: 45px 55px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+    gap: clamp(32px, 5vw, 72px);
 }
+
+.research-column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(30px, 4vw, 48px);
+}
+
 .research-card {
     min-width: 0;
 }
@@ -320,14 +364,76 @@ h1 {
 }
 
 .integrations p {
-    max-width: 600px;
+    max-width: 100%;
     margin: 0 0 18px;
     color: var(--muted);
     font-size: 14px;
     line-height: 1.8;
 }
 
-/* Symbols */
+
+/* ========================================
+   Research Images
+======================================== */
+
+/* Shared image structure */
+
+.research-figure {
+    width: 100%;
+    max-width: var(--image-width, 100%);
+    min-width: 0;
+    margin: 0;
+}
+
+/* Image sizes */
+
+.research-figure--small {
+    --image-width: 320px;
+}
+
+.research-figure--medium {
+    --image-width: 460px;
+}
+
+.research-figure--large {
+    --image-width: 100%;
+}
+
+/* Image itself */
+
+.research-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Image caption and source */
+
+.research-figure figcaption {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.research-figure figcaption a {
+    display: block;
+    margin-top: 4px;
+    color: #d0cfd2;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.research-figure figcaption a:hover {
+    color: white;
+}
+
+
+/* ========================================
+   Symbols
+======================================== */
+
 .integration-list {
     width: 100%;
     display: flex;
@@ -348,12 +454,16 @@ h1 {
     font-size: 11px;
 }
 
-/* Feature */
+
+/* ========================================
+   Feature
+======================================== */
+
 .feature {
     min-height: 330px;
     padding: 85px 5.6%;
     display: grid;
-    grid-template-columns: 1fr 0.8fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
     align-items: center;
     gap: 10%;
 }
@@ -373,7 +483,11 @@ h1 {
     line-height: 1.7;
 }
 
-/* Footer */
+
+/* ========================================
+   Footer
+======================================== */
+
 .footer {
     padding: 28px 5.6%;
     display: flex;
@@ -387,7 +501,11 @@ h1 {
     font-size: 12px;
 }
 
-/* Screen sizing */
+
+/* ========================================
+   Screen Sizing
+======================================== */
+
 @media (max-width: 1100px) {
     .hero {
         gap: 4%;
@@ -398,11 +516,14 @@ h1 {
     }
 
     .mock-window {
-        grid-template-columns: 65px 1fr;
+        grid-template-columns: 65px minmax(0, 1fr);
     }
+}
 
+@media (max-width: 900px) {
     .content-grid {
-        gap: 35px;
+        grid-template-columns: 1fr;
+        gap: 32px;
     }
 }
 
@@ -429,13 +550,12 @@ h1 {
         font-size: clamp(42px, 9vw, 60px);
     }
 
-    .content-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
     .integrations {
         padding: 45px 5%;
+    }
+
+    .research-figure {
+        max-width: 100%;
     }
 
     .integration-list {
