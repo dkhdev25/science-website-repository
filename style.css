@@ -577,7 +577,7 @@ h1 {
 /* Coral Reef Video */
 
 .coral-video-section {
-    padding: 0 5.6% 85px;
+    padding: 0 5.6%;
 }
 
 .coral-video-section .video-figure {
@@ -641,4 +641,67 @@ h1 {
     max-width: 500px;
     height: auto;
     border-radius: 8px;
+}
+
+.research-figure img.picoplanktonics-image {
+    width: 70%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.research-figure:has(.picoplanktonics-image) {
+    margin-bottom: 45px;
+}
+
+.conclusion {
+    border-top: 1px solid var(--border);
+}
+
+.sources-list {
+    line-height: 1.8;
+    padding-left: 25px;
+}
+
+.sources-list li {
+    margin-bottom: 18px;
+}
+
+.integrations .sources-list {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+#sources {
+    gap: 0;
+}
+
+#sources h2 {
+    margin-bottom: 16px;
+}
+
+#sources p {
+    margin-bottom: 18px;
+}
+
+.coral-video-section > .research-card {
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: clamp(30px, 4vw, 48px);
+}
+
+.coral-video-section > .research-card h2 {
+    margin: 0 0 16px;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.coral-video-section > .research-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 18px;
+    font-weight: 400;
+    text-align: left;
 }
